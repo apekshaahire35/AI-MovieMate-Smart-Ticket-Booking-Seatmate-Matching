@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create Account — MovieMate</title>
+
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../css/login2.css">
+</head>
+<body>
+  <div class="page">
+    <div class="container" role="main" aria-label="Create account">
+      <div class="brand">
+        <div class="logo">MovieMate</div>
+        <h1>Create Your Account</h1>
+        <p>Join us for the ultimate movie experience</p>
+      </div>
+
+      <form id="signupForm" class="form-grid" novalidate>
+        <div>
+          <label class="input-wrap"><input id="firstName" name="firstName" type="text" placeholder="First Name" required /></label>
+          <div id="err-firstName" class="error">First name required</div>
+        </div>
+
+        <div>
+          <label class="input-wrap"><input id="lastName" name="lastName" type="text" placeholder="Last Name" required /></label>
+          <div id="err-lastName" class="error">Last name required</div>
+        </div>
+
+        <div class="full">
+          <label class="input-wrap"><input id="email" name="email" type="email" placeholder="Email Address" required /></label>
+          <div id="err-email" class="error">Enter a valid email address</div>
+        </div>
+
+        <div class="full">
+          <label class="input-wrap"><input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="Phone Number (10 digits)" required /></label>
+          <div id="err-phone" class="error">Phone must be exactly 10 digits (numbers only)</div>
+        </div>
+        <div>
+          <label class="input-wrap"><input id="password" name="password" type="password" placeholder="Password (min 6 chars)" required /></label>
+          <div id="err-password" class="error">Password must be at least 6 characters</div>
+        </div>
+        <div>
+          <label class="input-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm Password" required /></label>
+          <div id="err-confirmPassword" class="error">Passwords must match</div>
+        </div>
+        <div class="terms-row full">
+          <input id="terms" type="checkbox" aria-label="agree to terms">
+          <div style="font-size:13px; color:#bfc9ca;">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+        <button class="btn-create full" type="submit">Create Account</button>
+      </form>
+      <div class="bottom">Already have an account? <a href="../html/register.html">Sign in</a></div>
+      <div class="divider"><span>Or continue with</span></div>
+      <div class="social-row">
+        <button type="button" class="social-btn google" aria-label="Sign up with Google"><i class="fab fa-google"></i> Google</button>
+        <button type="button" class="social-btn facebook" aria-label="Sign up with Facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+      </div>
+    </div>
+  </div>
+  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="icon">✔</div>
+      <h3>Congratulations</h3>
+      <p>Account created successfully. Redirecting…</p>
+    </div>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="../js/login2.js"></script>
+</body>
+</html> 

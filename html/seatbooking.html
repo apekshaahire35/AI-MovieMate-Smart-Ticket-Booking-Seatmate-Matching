@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MoviMate — Seat Booking</title>
+
+  <!-- canvas-confetti CDN for polished confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../css/seatbooking.css">
+</head>
+<body>
+  <div class="page">
+    <!-- LEFT: Hall -->
+    <div class="hall" id="hall">
+      <div class="topbar">
+        <div>
+          <div class="movie-title" id="movieTitle">Loading...</div>
+          <div class="movie-meta" id="movieMeta">—</div>
+        </div>
+        <div class="small" id="statusText">Status</div>
+      </div>
+      <div class="screen">SCREEN</div>
+      <!-- category blocks will be injected here -->
+      <div id="seatContainer"></div>
+      <div class="legend" style="margin-top:16px">
+        <div><span class="dot av"></span> Available</div>
+        <div><span class="dot fast"></span> Fast Filling</div>
+        <div><span class="dot full"></span> Almost Full</div>
+        <div><span class="dot book"></span> Booked</div>
+      </div>
+    </div>
+    <!-- RIGHT: summary -->
+    <div class="panel">
+      <h3>Booking Summary</h3>
+      <div class="row-item">
+        <div>Movie</div>
+        <div id="pMovie">—</div>
+      </div>
+      <div class="row-item">
+        <div>Theater</div>
+        <div id="pTheater">—</div>
+      </div>
+      <div class="row-item">
+        <div>Show</div>
+        <div id="pShow">—</div>
+      </div>
+      <div class="row-item">
+        <div>Seats</div>
+        <div id="pSeats">—</div>
+      </div>
+      <div class="row-item">
+        <div>Tickets</div>
+        <div id="pTickets">—</div>
+      </div>
+      <div class="row-item">
+        <div>Snacks</div>
+        <div id="pSnacks">₹0</div>
+      </div>
+      <div style="margin-top:8px;">
+        <label style="font-size:13px;color:#9fb0b0">Voucher</label>
+        <div class="voucher-card" id="voucherCard" title="Click to apply voucher">
+          <div class="voucher-graphic">
+            <div>MOVIEMATE</div>
+          </div>
+          <div style="margin-left:auto;color:#9fb0b0;font-size:13px">MOVIEMATE10 — 10% off</div>
+        </div>
+        <input id="contactInput" type="text" placeholder="Enter phone or email to apply voucher (required)">
+      </div>
+      <div class="total">Subtotal: ₹<span id="subTotal">0</span></div>
+      <div class="small" id="discountLine" style="display:none;color:#bfe6c5;margin-top:6px"></div>
+      <button class="btn" id="addSnacksBtn">Add Snacks</button>
+      <button class="btn" id="proceedBtn" >Proceed to Payment</button>
+       <!-- <a href="payment.html">
+  <button class="btn ">procedd to payment</button>
+</a>  -->
+<a href="seatmate.html">
+  <button class="btn ghost">Find a Seatmate</button>
+</a>    
+</div>
+  </div>
+  <!-- Snacks modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="snackTitle">
+      <div class="top">
+        <div>
+          <div style="font-weight:800;color:#fff">Snacks & Beverages</div>
+          <div style="color:#9fb0b0;font-size:13px">Select items (press Interested to enable selection)</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="interestedBtn" class="btn">Interested</button>
+          <button id="notInterestedBtn" class="btn ghost">Not Interested</button>
+        </div>
+      </div>
+      <div class="sections">
+        <div class="section">
+          <h4>Snacks</h4>
+          <div class="items-scroll" id="snacksList" style="max-height:340px;overflow:auto"></div>
+        </div>
+        <div class="section">
+          <h4>Beverages</h4>
+          <div class="items-scroll" id="drinksList" style="max-height:340px;overflow:auto"></div>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:12px">
+        <div style="flex:1;color:#9fb0b0">Total: ₹<span id="modalSnackTotal">0</span></div>
+        <div>
+          <button id="modalCancel" class="btn ghost">Cancel</button>
+          <button id="modalConfirm" class="btn" disabled>Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <span id="selectedTheater"></span>
+<span id="selectedMovie"></span>
+<span id="selectedDate"></span>
+<span id="selectedTime"></span>
+<span id="selectedPrice"></span>
+
+
+  <!-- Voucher popup card + confetti canvas -->
+  <div class="voucher-popup" id="voucherPopup" aria-hidden="true">
+    <div class="card">
+      <div style="font-size:20px">🎉 Congratulations!</div>
+      <div style="margin-top:8px">You saved 10% on your booking.</div>
+      <div style="margin-top:12px"><button id="voucherClose" class="btn">OK</button></div>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none;z-index:1400"></canvas>
+
+  <!-- JS -->
+  <script src="../js/seatbooking.js"></script>
+  <script>
+
+//     window.addEventListener('DOMContentLoaded', () => {
+//     const urlParams = new URLSearchParams(window.location.search);
+//     const theater = urlParams.get('theater') || '';
+//     const movie = urlParams.get('movie') || '';
+//     const showtime = urlParams.get('time') || '';
+
+//     if (theater) document.getElementById('selectedTheater').textContent = theater;
+//     if (movie) document.getElementById('selectedMovie').textContent = movie;
+//     if (showtime) document.getElementById('selectedTime').textContent = showtime;
+
+//     // Restore selected seats from localStorage
+//     const bookingState = JSON.parse(localStorage.getItem('movieBookingState') || '{}');
+//     if (bookingState.selectedSeats) {
+//         bookingState.selectedSeats.forEach(seatId => {
+//             const seat = document.getElementById(seatId);
+//             if (seat) seat.classList.add('selected');
+//         });
+//     }
+// });
+
+window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const theater = params.get('theater');
+    const movie = params.get('movie');
+    const date = params.get('date');
+    const time = params.get('time');
+    const price = params.get('price');
+
+    // Update your DOM elements with these values
+    document.getElementById('selectedTheater').textContent = theater || '';
+    document.getElementById('selectedMovie').textContent = movie || '';
+    document.getElementById('selectedDate').textContent = date || '';
+    document.getElementById('selectedTime').textContent = time || '';
+    document.getElementById('selectedPrice').textContent = price || '';
+
+    // Restore previously selected seats (if any)
+    const bookingState = JSON.parse(localStorage.getItem('movieBookingState') || '{}');
+    if (bookingState.selectedSeats) {
+        bookingState.selectedSeats.forEach(seatId => {
+            const seat = document.getElementById(seatId);
+            if (seat) seat.classList.add('selected');
+        });
+    }
+});
+
+
+
+  </script>
+</body>
+</html>

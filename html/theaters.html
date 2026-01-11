@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Theater</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../css/theaters.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Choose Your Theater</h1>
+    <input type="text" id="searchBar" placeholder="Search Theater...">
+    <table class="theater-table">
+      <tbody id="theaterList">
+        <!-- Dynamic theaters will be inserted here -->
+      </tbody>
+    </table>
+  </div>
+  <!-- Popup Modal -->
+  <div id="popup" class="popup">
+    <div class="popup-content">
+      <span id="closePopup">&times;</span>
+      <p id="popupText"></p>
+    </div>
+  </div>
+  <script>
+    const searchBar = document.getElementById("searchBar");
+    const theaterList = document.getElementById("theaterList");
+    const popup = document.getElementById("popup");
+    const popupText = document.getElementById("popupText");
+    const closePopup = document.getElementById("closePopup");
+    let theaters = []; // Will store theaters from backend
+    // ===== FETCH THEATERS DYNAMICALLY =====
+    async function fetchTheaters() {
+      try {
+        const res = await fetch("http://localhost:5004/api/theaters"); // Make sure the backend port is correct
+        theaters = await res.json();
+        renderList(); // Initial render
+      } catch (err) {
+        console.error("Error fetching theaters:", err);
+        theaterList.innerHTML = "<tr><td colspan='2'>Unable to load theaters.</td></tr>";
+      }
+    }
+    // ===== RENDER THEATER LIST =====
+    function renderList(filter = "") {
+      theaterList.innerHTML = "";
+
+      theaters
+        .filter(t => t.name.toLowerCase().includes(filter.toLowerCase()))
+        .forEach((t, index) => {
+          const row = document.createElement("tr");
+
+          // Theater Name with link
+          const nameCell = document.createElement("td");
+          const link = document.createElement("a");
+          link.href = `showtimes.html?theater=${encodeURIComponent(t.name)}`;
+          link.textContent = t.name;
+          nameCell.appendChild(link);
+
+          // Location Icon
+          const locCell = document.createElement("td");
+          const locIcon = document.createElement("i");
+          locIcon.classList.add("fas", "fa-map-marker-alt", "loc-icon");
+          locIcon.style.cursor = "pointer";
+          locIcon.setAttribute(
+            "data-info",
+            `📍 ${t.location || "Location not provided"} — ${t.distance || "Distance N/A"}`
+          );
+          locCell.appendChild(locIcon);
+
+          // Popup click
+          locIcon.addEventListener("click", e => {
+            e.stopPropagation(); // Prevent triggering link
+            popupText.textContent = locIcon.getAttribute("data-info");
+            popup.style.display = "flex";
+          });
+
+          row.appendChild(nameCell);
+          row.appendChild(locCell);
+          theaterList.appendChild(row);
+        });
+    }
+    // ===== THEATER SEARCH =====
+    searchBar.addEventListener("input", () => {
+      renderList(searchBar.value);
+    });
+    // ===== POPUP HANDLERS =====
+    closePopup.addEventListener("click", () => {
+      popup.style.display = "none";
+    });
+
+    window.addEventListener("click", e => {
+      if (e.target === popup) popup.style.display = "none";
+    });
+    // ===== INITIALIZE =====
+    fetchTheaters();
+  </script>
+</body>
+</html> 

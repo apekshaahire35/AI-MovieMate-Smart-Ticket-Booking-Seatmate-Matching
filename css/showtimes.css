@@ -1,0 +1,115 @@
+/* Dark theme base */
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #121212;
+  color: #f5f5f5;
+  margin: 0;
+}
+
+/* Header */
+.top {
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+  padding: 18px 24px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+.theater-name {
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fav-heart { color: #e74c3c; }
+.theater-address {
+  color: #aaa;
+  margin-top: 6px;
+  font-size: 14px;
+}
+.distance { color: #2b8bda; font-weight: 600; }
+
+/* Facilities */
+.facilities { border-top: 1px solid #333; border-bottom: 1px solid #333; margin-top: 14px; padding: 14px 0; }
+.facilities-list { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; color: #ccc; }
+
+/* Container */
+.container { max-width: 1180px; margin: 0 auto; padding: 20px 12px; }
+
+/* Date row */
+.date-filter-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.date-chips { display: flex; gap: 10px; }
+.date-chip {
+  min-width: 78px;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: 1px solid #333;
+  background: #1e1e1e;
+  color: #aaa;
+  cursor: pointer;
+  font-weight: 700;
+}
+.date-chip.active { background: #ef476f; color: #fff; }
+
+/* Controls */
+.controls select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #1e1e1e;
+  color: #f5f5f5;
+}
+
+/* Legend */
+.legend { display: flex; gap: 16px; margin: 12px 0; font-size: 13px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.dot.available { background: #2e7d32; }
+.dot.fast { background: #f57c00; }
+.dot.full { background: #c62828; }
+
+/* Movie cards */
+.movie-card {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 6px;
+  margin-top: 18px;
+}
+.movie-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.movie-meta { color: #bbb; font-size: 13px; margin-bottom: 12px; }
+.showtimes { display: flex; flex-wrap: wrap; gap: 10px; }
+.time-btn {
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 120px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform .12s, box-shadow .12s;
+}
+.time-btn:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+.time-top { font-weight: 700; color: #fff; }
+.time-sub { font-size: 13px; color: #bbb; }
+.status { font-size: 12px; font-weight: 600; }
+.available { color: #2e7d32; }
+.fast { color: #f57c00; }
+.full { color: #c62828; }
+.hidden { display: none !important; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #333;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all .25s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }

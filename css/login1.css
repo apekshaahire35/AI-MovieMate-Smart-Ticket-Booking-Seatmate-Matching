@@ -1,0 +1,216 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+  background-color: #000; /* fallback */
+}
+
+/* ===== BACKGROUND ===== */
+.background-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.background-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6) blur(2px);
+  animation: zoomBg 20s ease-in-out infinite alternate; 
+} 
+
+
+.overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+/* ===== CONTENT ===== */
+.content-container {
+  position: absolute;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  text-align: center;
+  max-width: 800px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: fadeIn 1.5s ease forwards; 
+  
+}
+
+.header {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+/* ===== MAIN TEXT ===== */
+.main-text h1 {
+  font-size: 3em;
+  font-weight: 700;
+  animation: slideInDown 1.5s ease;
+}
+
+.main-text h4 {
+  font-size: 4em;
+  font-weight: 700;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #ff3366, #ffcc00, #00ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glow 2s infinite alternate;
+}
+
+
+.logo-img {
+  width: 700px;   /* Much bigger */
+  max-width: 150%;
+  margin: 30px auto 0 auto;
+  display: block;
+  animation: fadeIn 2s ease forwards;
+}
+
+
+#typing-text {
+  font-size: 1em;
+  opacity: 0.9;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ===== INFO BOX (Glassmorphism) ===== */
+.info-box.glass {
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  /* backdrop-filter: blur(10px); */
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  
+}
+
+.info-box h3 {
+  font-size: 1.3em;
+  margin-bottom: 10px;
+}
+
+.highlight {
+  background: linear-gradient(90deg, #00ff88, #00ffaa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+#typing-text {
+  font-size: 1em;
+  opacity: 0.9;
+  /* border-right: 2px solid #fff; */
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  /* animation: blink 0.7s infinite; */
+}
+
+/* Cursor blink */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* ===== BUTTONS ===== */
+.buttons-container-horizontal {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-login {
+  background: #2c2c2c;
+}
+
+.btn-register {
+  background: #ff3366;
+}
+
+/* Ripple Effect */
+.btn.ripple::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  width: 5px; height: 5px;
+  background: rgba(255, 255, 255, 0.6);
+  display: block;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn.ripple:active::after {
+  transform: scale(20);
+  opacity: 1;
+  transition: transform 0.5s, opacity 1s;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes zoomBg {
+  from { transform: scale(1); }
+  to { transform: scale(1.03); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .main-text h1 { font-size: 2em; }
+  .logo-img { width: 200px; }
+}
+
+@media (max-width: 480px) {
+  .main-text h1 { font-size: 1.5em; }
+  .logo-img { width: 160px; }
+}

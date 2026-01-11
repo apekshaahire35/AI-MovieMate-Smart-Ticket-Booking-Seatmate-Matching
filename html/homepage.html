@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMate</title>
+  <link rel="stylesheet" href="../css/homepage.css"> <!-- check path -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <!-- Replaced text with logo image -->
+    <h1 class="logo">
+      <img src="../img/MovieMate.png" alt="MovieMate Logo" class="logo-img">
+    </h1>
+  
+    <ul class="nav-links">
+      <li><a href="../html/homepage.html">Home</a></li>
+      <li><a href="../html/theaters.html">Book ticket</a></li>
+      <li><a href="../html/faq.html">FAQ</a></li>
+      <li><a href="feedback.html">Feedback </a></li>
+    </ul>
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+      <button class="search-btn">&#128269;</button>
+    </div>
+    <div class="profile-container">
+<button id="profileBtn" class="profile-btn" data-user-id="{{user_id}}">👤</button>
+  <div id="profileBox" class="profile-box">
+    <p><strong id="profileName">APEKSHA</strong></p>
+    <a href="#" id="editProfileBtn">Edit Profile</a>
+    <a href="#" id="pastBookingsBtn">My Tickets</a>
+    <a href="#" id="logoutBtn">Logout</a>
+  </div>
+</div>
+  </div>
+  </nav>
+  <!-- Hero Section -->
+  <section class="hero" style="background-image: url('../img/alice.jpg');">
+    <button class="arrow left">&#10094;</button>  
+    <div class="hero-content">
+      <h1 id="heroTitle" class="movie-title">ALICE IN BORDERLAND</h1>
+      <p id="heroDesc" class="movie-desc">
+        In a twisted survival game, Arisu and his friends must face even deadlier challenges as they struggle to uncover the mysteries of Borderland.
+      </p>
+      <div class="genres" id="heroGenres">
+        <span>Action</span>
+        <span>Adventure</span>
+        <span>Drama</span>
+        <span>Sci-Fi</span>
+      </div>
+      <div class="hero-buttons">
+<button class="btn-primary" id="watchTrailerBtn">▶ Watch Trailer</button>
+        <button class="btn-secondary" onclick="window.location.href='theaters.html'">+ BOOK TICKET</button>
+      </div>
+    </div>
+    <button class="arrow right">&#10095;</button>
+  </section>
+  </div>
+</section>
+
+<!-- Trailer Modal -->
+<div id="trailerModal" class="modal">
+  <div class="modal-content no-border">
+    <span id="trailerClose" class="close">&times;</span>
+    <video id="trailerVideo" controls preload="none">
+      <!-- Change this to your desktop video path -->
+      <source src="../img/Stranger_Things (1).mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+
+<!-- Add script -->
+<script src="../js/homepage.js"></script>
+
+
+  <!-- Movies Section -->
+  <main class="wrap">
+    <h2 class="section-title">Movies</h2>
+    <div class="movie-grid">
+      <div class="movie-card">
+          <a href="3idiots.html">
+             <img src="../img/3idiots.jpg" alt="3 Idiots">
+          </a>
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+          <h3>3 Idiots</h3>
+          <p>2009 • ★ 8.4</p>
+     </div>
+      <article class="movie-card">
+        <a href="stranger.html">
+        <img src="../img/stranger things.jpg" alt="Stranger Things" >
+        </a>
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Stranger Things</h3>
+          <p class="sub">2016 · ★ 8.7</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <a href="tarezamen.html">
+        <img src="../img/tare zameen.jpg" alt="Andhera">
+        </a>
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Tare Zameen Par</h3>
+          <p class="sub">2018 · ★ 7.3</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <a href="phirhera.html">
+        <img src="../img/phir hera pheri.jpg" alt="Phir Hera Pheri">
+        </a>
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Phir Hera Pheri</h3>
+          <p class="sub">2006 · ★ 7.1</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <a href="3idiots.html">
+             <img src="../img/bhool bhulaiya.jpg" alt="3 Idiots">
+          </a>
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Bhool Bhulaiyaa</h3>
+          <p class="sub">2007 · ★ 7.4</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <a href="3idiots.html">
+             <img src="../img/saiyara.jpg" alt="Saiyara">
+          </a>
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Saiyara</h3>
+          <p class="sub">2012 · ★ 7.0</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/asur.jpg" alt="Asur">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Asur</h3>
+          <p class="sub">2020 · ★ 8.5</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/money heist.jpg" alt="Money Heist">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Money Heist</h3>
+          <p class="sub">2017 · ★ 8.2</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/sector 36.jpg" alt="Sector 36">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Sector 36</h3>
+          <p class="sub">2024 · ★ 7.2</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/article 15.jpg" alt="Article 15">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Article 15</h3>
+          <p class="sub">2019 · ★ 8.1</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/harry potter1.jpg" alt="Harry Potter 1">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Harry Potter 1</h3>
+          <p class="sub">2001 · ★ 7.6</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/harry potter3.jpg" alt="Harry Potter 3">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Harry Potter 3</h3>
+          <p class="sub">2004 · ★ 7.9</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/harry potter5.jpg" alt="Harry Potter 5">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Harry Potter 5</h3>
+          <p class="sub">2007 · ★ 7.5</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/harry potter7.jpg" alt="Harry Potter 7">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Harry Potter 7</h3>
+          <p class="sub">2010 · ★ 7.7</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/yeh jawani.jpg" alt="Yeh Jawani">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Yeh Jawani Hai Dewani</h3>
+          <p class="sub">2007 · ★ 7.5</p>
+        </div>
+      </article>
+
+      <article class="movie-card">
+        <img src="../img/zindagi na.jpg" alt="ZNMD">
+        <button class="book-show-btn" onclick="window.location.href='theaters.html'">Book Show</button>
+        <div class="meta">
+          <h3 class="title">Zindagi Na Milegi Dobara</h3>
+          <p class="sub">2007 · ★ 7.5</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+
+  <!-- Why Choose MOVIEMATE Section -->
+<section class="why-choose">
+  <h2>Why Choose MOVIEMATE?</h2>
+  <div class="why-features">
+    <div class="feature">
+      <div class="feature-icon">🎬</div>
+      <h3>Premium Experience</h3>
+      <p>State-of-the-art sound systems, 4K projection, and luxury seating for the ultimate movie experience.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💺</div>
+      <h3>Easy Booking & Seat Matching</h3>
+      <p>Book tickets instantly with our user-friendly platform. Choose seats, timings, and even find a seatmate with one click.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💰</div>
+      <h3>Best Prices</h3>
+      <p>Enjoy competitive pricing with exclusive deals, student discounts, and loyalty rewards for frequent moviegoers.</p>
+    </div>
+  </div>
+</section>
+<!-- FontAwesome for icons (if not already included) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Edit Profile Modal -->
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Edit Profile</h2>
+    <form id="profileForm">
+      <label>Name:</label><br>
+      <input type="text" id="profileName" placeholder="Enter your name"><br><br>
+      <label>Email:</label><br>
+      <input type="email" id="profileEmail" placeholder="Enter your email"><br><br>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</div>
+
+<!-- Past Bookings Modal -->
+<div id="bookingsModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Past Bookings</h2>
+    <ul id="bookingsList"></ul>
+  </div>
+</div>
+
+
+
+  <!-- ===== FOOTER ===== -->
+  <!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Logo + tagline -->
+    <div class="footer-section about">
+      <h1 class="logo">
+      <img src="../img/MovieMate.png" alt="MovieMate Logo" class="logo-img">
+    </h1>
+      <h4><i>Connecting movie lovers, one seat at a time.</i></h4>
+    </div>
+    <!-- Quick Links -->
+    <div class="footer-section links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">Theaters</a></li>
+        <li><a href="#">Seatmate Matching</a></li>
+        <li><a href="#">My Bookings</a></li>
+      </ul>
+    </div>
+    <!-- Support -->
+    <div class="footer-section support">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="#" class="open-modal" data-modal="helpModal">Help Center</a></li>
+        <li><a href="#" class="open-modal" data-modal="contactModal">Contact Us</a></li>
+        <li><a href="#" class="open-modal" data-modal="privacyModal">Privacy Policy</a></li>
+        <li><a href="#" class="open-modal" data-modal="termsModal">Terms of Service</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Media -->
+    <div class="footer-section social">
+      <h3>Connect</h3>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+  <p class="footer-bottom">© 2023 CinemaConnect. All rights reserved.</p>
+</footer>
+
+<!-- ===== MODALS ===== -->
+<div id="helpModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Help Center</h2>
+    <p>Welcome to the CinemaConnect Help Center. Here you can find answers to common questions:</p>
+    <ul>
+      <li>How to book movie tickets?</li>
+      <li>How does seatmate matching work?</li>
+      <li>How to cancel or reschedule a booking?</li>
+      <li>How to contact customer support?</li>
+    </ul>
+  </div>
+</div>
+
+<div id="contactModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Contact Us</h2>
+    <form>
+      <label>Name:</label><br>
+      <input type="text" placeholder="Enter your name"><br><br>
+      <label>Email:</label><br>
+      <input type="email" placeholder="Enter your email"><br><br>
+      <label>Message:</label><br>
+      <textarea rows="5" placeholder="Type your message"></textarea><br><br>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+
+<div id="privacyModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Privacy Policy</h2>
+    <p>Your privacy is important to us. CinemaConnect ensures that your personal data is kept safe and only used for booking purposes. We do not share your data with third parties without consent.</p>
+  </div>
+</div>
+
+<div id="termsModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Terms of Service</h2>
+    <p>By using CinemaConnect, you agree to our terms:</p>
+    <ul>
+      <li>Bookings are non-refundable after confirmation.</li>
+      <li>Seatmate matching is optional and based on preferences.</li>
+      <li>Users must follow theater rules and guidelines.</li>
+      <li>We reserve the right to update these terms anytime.</li>
+    </ul>
+  </div>
+</div>
+
+<style>
+/* ===== FOOTER ===== */
+
+/* Navbar layout */
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 10px 20px;
+  color: white;
+}
+
+/* Search container */
+.search-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 500px;
+}
+
+.search-container input {
+  padding: 6px 10px;
+  border-radius: 5px 0 0 5px;
+  border: none;
+  outline: none;
+  width: 100%;
+}
+
+.search-container button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  background: #ff3c3c;
+  color: white;
+}
+
+/* Profile container (next to search bar) */
+.profile-container {
+  position: relative;
+  margin-left: 20px;
+}
+
+.profile-btn {
+  background: #ff3c3c;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: #e63232;
+}
+
+/* Profile dropdown */
+.profile-box {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 110%; /* just below the button */
+  background: #222;
+  color: white;
+  padding: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+  min-width: 180px;
+  z-index: 1000;
+}
+
+/* Dropdown links */
+.profile-box p {
+  margin: 0;
+  padding: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #333;
+}
+
+/* Dropdown links with icons */
+.profile-box a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  font-size: 15px;
+}
+
+.profile-box a:hover {
+  background: #333;
+}
+
+
+/* In your <style> or CSS file */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content.no-border {
+  position: relative;
+  width: auto;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none;  /* remove any background */
+  border: none;      /* remove borders */
+  box-shadow: none;  /* remove shadow */
+  padding: 0;
+  overflow: hidden;
+}
+
+.modal-content video {
+  transform: rotate(270deg);   /* rotate vertical video to horizontal */
+  width: 100vh;               /* use viewport height as width after rotation */
+  height: 80vw;               /* adjust height after rotation */
+  object-fit: cover;           /* fill container */
+  display: block;
+}
+
+
+.close {
+  position: absolute;
+  top: -40px; 
+  right: 0;
+  font-size: 35px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+
+
+.close {
+  position: absolute;
+  top: -40px;   /* moves X outside video */
+  right: 0;
+  font-size: 35px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+
+
+</style>
+
+<script>
+// ===== Trailer Modal =====
+const modal = document.getElementById("trailerModal");
+const btn = document.getElementById("watchTrailerBtn");
+const trailerClose = document.getElementById("trailerClose");
+const video = document.getElementById("trailerVideo");
+
+// Open modal
+btn.onclick = function() {
+  modal.style.display = "flex"; // flex so it centers video
+  video.play();
+}
+
+// Close modal
+trailerClose.onclick = function() {
+  modal.style.display = "none";
+  video.pause();
+  video.currentTime = 0;
+}
+
+// Close modal if clicked outside video
+window.onclick = function(event) {
+  if (event.target === modal) {
+    modal.style.display = "none";
+    video.pause();
+    video.currentTime = 0;
+  }
+}
+
+// ===== General Modals (Help, Contact, Privacy, Terms) =====
+document.querySelectorAll(".open-modal").forEach(link => {
+  link.addEventListener("click", e => {
+    e.preventDefault();
+    const id = link.getAttribute("data-modal");
+    document.getElementById(id).classList.add("active");
+  });
+});
+
+// Close modal (X button)
+document.querySelectorAll(".close").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.closest(".modal").classList.remove("active");
+  });
+});
+
+// Close on outside click
+window.addEventListener("click", e => {
+  if (e.target.classList.contains("modal")) {
+    e.target.classList.remove("active");
+  }
+});
+
+// Contact form handling
+document.querySelectorAll(".contact-form").forEach(form => {
+  form.addEventListener("submit", function(e) {
+    e.preventDefault(); // stop form refresh
+    const modal = this.closest(".modal");
+    modal.classList.remove("active");
+    alert("✅ Thank you for contacting Movie Mate!");
+  });
+});
+
+// ===== User Profile / Bookings / Logout =====
+
+// ===== Profile Dropdown =====
+// ===== PROFILE DROPDOWN, BOOKINGS & LOGOUT =====
+
+// Elements
+// ===== PROFILE DROPDOWN, USER NAME, BOOKINGS & LOGOUT =====
+// ===== PROFILE DROPDOWN, USER INFO, BOOKINGS & LOGOUT =====
+
+// DOM Elements
+// const profileBtn = document.getElementById("profileBtn");
+// const profileBox = document.getElementById("profileBox");
+// const profileNameEl = document.getElementById("profileName");
+// const pastBookingsBtn = document.getElementById("pastBookingsBtn");
+// const bookingsList = document.getElementById("bookingsList");
+// const logoutBtn = document.getElementById("logoutBtn");
+
+// // ===== GET USER ID =====
+// // From data-user-id attribute OR from localStorage
+// let userId = profileBtn.getAttribute("data-user-id") || localStorage.getItem("userId");
+
+// // If found in localStorage, set it on the button
+// if (userId) {
+//   profileBtn.setAttribute("data-user-id", userId);
+// }
+
+// // ===== LOAD USER PROFILE =====
+// async function loadUserProfile() {
+//   userId = profileBtn.getAttribute("data-user-id") || localStorage.getItem("userId");
+
+//   if (!userId) {
+//     profileNameEl.textContent = "APEKSHA ";
+//     return;
+//   }
+
+//   try {
+//     const res = await fetch(`/api/user/${userId}`);
+//     if (!res.ok) throw new Error("User not found");
+
+//     const data = await res.json();
+
+//     // Display full name (firstName + lastName)
+//     if (data.firstName && data.lastName) {
+//       profileNameEl.textContent = `${data.firstName} ${data.lastName}`;
+//     } else if (data.name) {
+//       profileNameEl.textContent = data.name;
+//     } else {
+//       profileNameEl.textContent = "Guest";
+//     }
+//   } catch (err) {
+//     console.error("Error fetching user:", err);
+//     profileNameEl.textContent = "Guest";
+//   }
+// }
+
+// // ===== TOGGLE PROFILE DROPDOWN =====
+// profileBtn.addEventListener("click", () => {
+//   profileBox.style.display =
+//     profileBox.style.display === "block" ? "none" : "block";
+//   loadUserProfile(); // Load user info each time dropdown opens
+// });
+
+// // ===== PAST BOOKINGS =====
+// pastBookingsBtn.addEventListener("click", () => {
+//   bookingsList.innerHTML = "";
+
+//   if (!userId) {
+//     bookingsList.innerHTML = "<li>No bookings available for guest.</li>";
+//     document.getElementById("bookingsModal").style.display = "flex";
+//     return;
+//   }
+
+//   fetch(`/api/bookings/${userId}`)
+//     .then(res => res.json())
+//     .then(bookings => {
+//       if (!bookings || bookings.length === 0) {
+//         bookingsList.innerHTML = "<li>No past bookings found.</li>";
+//       } else {
+//         bookings.forEach(b => {
+//           const li = document.createElement("li");
+//           li.textContent = `${b.movie} - ${b.date} - Seat: ${b.seat}`;
+//           bookingsList.appendChild(li);
+//         });
+//       }
+//       document.getElementById("bookingsModal").style.display = "flex";
+//     })
+//     .catch(err => {
+//       console.error("Failed to fetch bookings:", err);
+//       bookingsList.innerHTML = "<li>Error loading bookings.</li>";
+//       document.getElementById("bookingsModal").style.display = "flex";
+//     });
+// });
+
+// // ===== LOGOUT =====
+// logoutBtn.addEventListener("click", () => {
+//   localStorage.removeItem("userId"); // Clear stored user session
+//   window.location.href = "login1.html"; // Redirect to login
+// });
+
+// // ===== CLOSE PROFILE DROPDOWN WHEN CLICKING OUTSIDE =====
+// window.addEventListener("click", e => {
+//   if (!profileBtn.contains(e.target) && !profileBox.contains(e.target)) {
+//     profileBox.style.display = "none";
+//   }
+// });
+
+
+// ===== USER PROFILE SECTION =====
+
+// DOM Elements
+const profileBtn = document.getElementById("profileBtn");
+const profileBox = document.getElementById("profileBox");
+const profileNameEl = document.getElementById("profileName");
+const pastBookingsBtn = document.getElementById("pastBookingsBtn");
+const bookingsList = document.getElementById("bookingsList");
+const logoutBtn = document.getElementById("logoutBtn");
+
+// Always show your name as APEKSHA
+profileNameEl.textContent = "APEKSHA";
+
+// ===== TOGGLE PROFILE DROPDOWN =====
+profileBtn.addEventListener("click", () => {
+  profileBox.style.display =
+    profileBox.style.display === "block" ? "none" : "block";
+});
+
+// ===== PAST BOOKINGS =====
+pastBookingsBtn.addEventListener("click", () => {
+  bookingsList.innerHTML = "<li>No past bookings available for Apeksha.</li>";
+  document.getElementById("bookingsModal").style.display = "flex";
+});
+
+// ===== LOGOUT =====
+logoutBtn.addEventListener("click", () => {
+  // Optional: clear local storage
+  localStorage.removeItem("userId");
+  localStorage.removeItem("username");
+  // Redirect to login page
+  window.location.href = "login1.html";
+});
+
+// ===== CLOSE PROFILE DROPDOWN WHEN CLICKING OUTSIDE =====
+window.addEventListener("click", e => {
+  if (!profileBtn.contains(e.target) && !profileBox.contains(e.target)) {
+    profileBox.style.display = "none";
+  }
+});
+
+
+</script>
+
+</body>
+</html>

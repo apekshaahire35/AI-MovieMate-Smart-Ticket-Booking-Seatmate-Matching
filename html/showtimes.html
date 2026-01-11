@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Showtimes</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="../css/showtimes.css">
+</head>
+<body>
+
+  <!-- Top header -->
+
+  
+  <div class="top">
+    <div class="wrap">
+      <div class="theater-row">
+        <div class="theater-info">
+          <div class="theater-name">
+            <span class="fav-heart">♡</span>
+            <div class="theater-name"></div>
+          </div>
+        <div class="theater-address"></div>
+
+        </div>
+      </div>
+
+      <!-- Facilities -->
+      <div class="facilities">
+        <div class="facilities-list">
+          <div class="facility">🎟 Ticket Cancellation</div>
+          <div class="facility">🍔 F&amp;B</div>
+          <div class="facility">📱 M-Ticket</div>
+          <div class="facility">🍽 Food Court</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main controls & movie list -->
+  <div class="container">
+
+    <!-- Date row + filters -->
+    <div class="date-filter-row">
+      <div class="date-chips" id="dateChips">
+        <button class="date-chip active" data-key="Today"><span class="day">SUN</span><strong>07 SEP</strong></button>
+        <button class="date-chip" data-key="Tomorrow"><span class="day">MON</span><strong>08 SEP</strong></button>
+        <button class="date-chip" data-key="Sep9"><span class="day">TUE</span><strong>09 SEP</strong></button>
+        <button class="date-chip" data-key="Sep10"><span class="day">WED</span><strong>10 SEP</strong></button>
+      </div>
+      
+
+      <div class="controls">
+        <select id="priceFilter">
+          <option value="all">Select Price Range</option>
+          <option value="100-149">₹100 - ₹149</option>
+          <option value="150-199">₹150 - ₹199</option>
+          <option value="200-249">₹200 - ₹249</option>
+          <option value="250-299">₹250 - ₹299</option>
+          <option value="300-399">₹300 - ₹399</option>
+        </select>
+
+        <select id="timeFilter">
+          <option value="all">Select Show Timings</option>
+          <option value="morning">Morning (5am-12pm)</option>
+          <option value="afternoon">Afternoon (12pm-4pm)</option>
+          <option value="evening">Evening (4pm-8pm)</option>
+          <option value="night">Night (8pm-12am)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+      <div><span class="dot available"></span>AVAILABLE</div>
+      <div><span class="dot fast"></span>FAST FILLING</div>
+      <div><span class="dot full"></span>ALMOST FULL</div>
+    </div>
+
+    <!-- Movie list placeholder -->
+    <div id="movieListArea"></div>
+  </div>
+
+  <!-- toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="../js/showtimes.js"></script>
+</body>
+</html>

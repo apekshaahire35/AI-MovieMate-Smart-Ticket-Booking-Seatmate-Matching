@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: url('../img/login1.png') no-repeat center center / cover;
+  color: #fff;
+}
+
+.page {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.container {
+  width: min(880px, 96%);
+  max-width: 760px;
+  background: rgba(6, 8, 10, 0.76);
+  border-radius: 12px;
+  padding: 40px 44px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.brand .logo {
+  font-weight: 800;
+  color: #e50914;
+  font-size: 26px;
+  letter-spacing: 0.6px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #fff;
+  text-align: center;
+}
+
+.brand p {
+  margin: 0;
+  color: #bfc9ca;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+form.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 16px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+label.input-wrap {
+  display: block;
+  width: 100%;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow .14s, border-color .14s;
+}
+
+input::placeholder {
+  color: #9aa7a8;
+}
+
+input:focus {
+  border-color: rgba(229, 9, 20, 0.9);
+  box-shadow: 0 6px 18px rgba(229, 9, 20, 0.08);
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #ffb3b3;
+  display: none;
+}
+
+.error.show {
+  display: block;
+}
+
+.terms-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #bfc9ca;
+}
+
+.terms-row a {
+  color: #e50914;
+  text-decoration: none;
+}
+
+.btn-create {
+  grid-column: 1 / -1;
+  background: linear-gradient(180deg, #e50914, #c1070f);
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.btn-create:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(197, 7, 12, 0.12);
+}
+
+.bottom {
+  margin-top: 18px;
+  text-align: center;
+  color: #bfc9ca;
+  font-size: 14px;
+}
+
+.bottom a {
+  color: #e50914;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 12px;
+  color: #9aa7a8;
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.social-row {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: #fff;
+}
+
+.social-btn.google {
+  background: #fff;
+  color: #111;
+}
+
+.social-btn.facebook {
+  background: #3b5998;
+  color: #fff;
+}
+
+.social-btn i {
+  font-size: 16px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1200;
+}
+
+.overlay.show {
+  display: flex;
+}
+
+.modal {
+  background: #0b0d0f;
+  border-radius: 12px;
+  padding: 26px 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(229, 9, 20, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  width: min(420px, 92%);
+}
+
+.modal .icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, #45c06f, #36a559);
+  color: #fff;
+  font-size: 28px;
+}
+
+.modal h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #fff;
+}
+
+.modal p {
+  margin: 0;
+  color: #bfc9ca;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 26px;
+    width: 92%;
+  }
+
+  form.form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-create {
+    grid-column: auto;
+  }
+
+  .divider::before,
+  .divider::after {
+    width: 20%;
+  }
+}

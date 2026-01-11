@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieMate</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img/login1.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/login1.css">
+</head>
+
+<body>
+  <img src="img/login1.png" alt="Background" class="background-img">
+  <!-- Background -->
+  <div class="background-container">
+    <img src="img/login1.png" alt="Background" class="background-img">
+    <div class="overlay"></div>
+  </div>
+  <!-- Content -->
+  <div class="content-container">
+    <!-- Main Title + Logo -->
+    <div class="main-text">
+      <h1>Welcome to</h1>
+      <img src="img/MovieMate.png" alt="MovieMate Logo" class="logo-img">
+    </div>
+    <!-- Info Box -->
+    <div class="info-box glass">
+      <h2>
+        A smart <span class="highlight">AI-powered</span> movie booking website.
+      </h2>
+      <h4 id="typing-text">
+        Book tickets easily, discover movies, and find the perfect seatmate with our AI matching system.
+      </h4>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons-container-horizontal">
+      <a href="html/login2.html" class="btn btn-login ripple">Login</a>
+      <a href="html/register.html" class="btn btn-register ripple">Register</a>
+    </div>
+  </div>
+  <!-- JS -->
+  <script src="js/login1.js"></script>
+  <script>
+    document.querySelectorAll(".btn").forEach(button => {
+      button.addEventListener("click", function (e) {
+        e.preventDefault(); // stop default redirect
+        // animate logo
+        const logo = document.querySelector(".logo-img");
+        logo.style.transition = "transform 2s ease, opacity 2s ease";
+        logo.style.transform = "scale(100)";
+        logo.style.opacity = "0.2";
+
+        // redirect after animation
+        setTimeout(() => {
+          window.location.href = this.getAttribute("href");
+        }, 1800);
+      })
+    });
+  </script>
+
+
+</body>
+
+</html>

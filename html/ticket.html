@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #eaeef2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .ticket,
+        .instructions {
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            width: 100%;
+            max-width: 480px;
+            border-radius: 25px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 5px solid #28a745;
+            border-right: 5px solid #28a745;
+            position: relative;
+        }
+
+        .ticket-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .ticket-logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .ticket h2 {
+            text-align: center;
+            color: #28a745;
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .movie-info {
+            margin-bottom: 25px;
+        }
+
+        .movie-info h3 {
+            font-size: 22px;
+            margin: 0 0 5px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .movie-info p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .details {
+            border-top: 1px dashed #bbb;
+            padding-top: 15px;
+        }
+
+        .details div {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .amount {
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 10px;
+            text-align: right;
+            color: #28a745;
+        }
+
+        .qr-code {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            border: 2px dashed #28a745;
+            border-radius: 12px;
+            display: inline-block;
+            background: #f1f4f8;
+        }
+
+        .perforation {
+            width: 100%;
+            height: 0;
+            border-top: 2px dashed #bbb;
+            margin: 10px 0 20px 0;
+        }
+
+        .btn-download {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background-color: #1f7a34;
+        }
+
+        .instructions h3 {
+            color: #dc3545;
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        @media (max-width: 480px) {
+
+            .ticket,
+            .instructions {
+                padding: 20px;
+            }
+
+            .details div {
+                font-size: 13px;
+            }
+
+            .btn-download {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="ticket-section">
+        <div class="ticket" id="ticket">
+            <!-- <div class="ticket-logo">
+    <img src="../img/MovieMate.png" id="logo" alt="MovieMate Logo" crossorigin="anonymous">
+</div> -->
+<div class="ticket-logo">
+  <h2 id="logo">MovieMate</h2>
+</div>
+<!-- <h1 class="logo">
+      <img src="../img/MovieMate.png" alt="MovieMate Logo" class="logo-img">
+    </h1> -->
+            <h2>Your Booking is Confirmed!</h2>
+            <div class="movie-info">
+                <h3 id="movie-name">Movie Name</h3>
+                <p id="movie-rating">Rating</p>
+                <p id="show-date-time">Date & Time</p>
+                <p id="theater-name">Theater</p>
+                <p id="booking-id">Booking ID</p>
+               
+
+            </div>
+
+            <div class="details">
+                <div><span>Seats:</span> <span id="seats">--</span></div>
+                <div><span>Tickets:</span> <span id="ticket-count">--</span></div>
+                <div><span>Ticket Amount:</span> <span id="ticket-amount">--</span></div>
+                <div><span>Fees:</span> <span id="fees">--</span></div>
+                <div><span>Other Items:</span> <span id="other-items">--</span></div>
+                <div class="amount"><span>Amount Paid:</span> <span id="amount-paid">--</span></div>
+            </div>
+
+            <div class="qr-code">
+                <canvas id="qr-code"></canvas>
+            </div>
+        </div>
+
+        <div class="perforation"></div>
+
+        <div class="instructions" id="instructions">
+            <h3>Important Instructions</h3>
+            <ul>
+                <li>Arrive at least 30 minutes before the show.</li>
+                <li>Carry a valid ID proof along with this ticket.</li>
+                <li>Only the seats booked are allowed.</li>
+                <li>Food and beverages are allowed only in designated areas.</li>
+                <li>Children below 5 years require supervision.</li>
+                <li>Mobile phones must be on silent mode inside the theater.</li>
+                <li>Refunds or cancellations are not permitted.</li>
+                <li>Do not share this ticket with others.</li>
+                <li>Follow all safety and hygiene protocols.</li>
+                <li>Keep this ticket safe; it will be checked at entry.</li>
+            </ul>
+        </div>
+    </div>
+
+    <button class="btn-download" onclick="downloadPDF()">Download PDF</button>
+
+    <script>
+
+        // Load logo as Base64 dynamically
+fetch('/mnt/data/e1599b63-0f1b-4d7a-b39b-09018d7d383b.png')
+    .then(response => response.blob())
+    .then(blob => {
+        const reader = new FileReader();
+        reader.onload = function() {
+            document.getElementById('logo').src = reader.result;
+        };
+        reader.readAsDataURL(blob);
+    });
+
+    // Step 1: Fetch booking data from localStorage
+let bookingData = JSON.parse(localStorage.getItem('bookingData'));
+
+// Debug to see if data exists
+console.log("Booking data from localStorage:", bookingData);
+
+if (!bookingData) {
+    alert("No booking data found! Please complete your payment first.");
+    // Optionally redirect back to payment page
+    // window.location.href = 'payment.html';
+}
+// Step 2: Map keys for the ticket page
+bookingData.movieName = bookingData.movie;         // Movie name
+bookingData.showDateTime = bookingData.show;       // Show time
+bookingData.ticketAmount = bookingData.total;      // Total amount
+bookingData.seats = Array.isArray(bookingData.seats) ? bookingData.seats.join(',') : bookingData.seats; // Convert seats array to string
+bookingData.tickets = Array.isArray(bookingData.seats) ? bookingData.seats.split(',').length : 1;       // Number of tickets
+bookingData.fees = 50;                             // Default fees
+bookingData.otherItems = 0;                        // Default other items
+bookingData.amountPaid = bookingData.ticketAmount + bookingData.fees + bookingData.otherItems; // Total paid
+bookingData.rating = 'U/A';                        // Default rating
+bookingData.bookingId = 'MCT' + Math.floor(Math.random() * 1000000); // Generate unique booking ID
+
+// Debug to verify mapping
+console.log("Mapped booking data for ticket page:", bookingData);
+
+// Step 3: Populate ticket page with booking data
+document.getElementById('movie-name').textContent = bookingData.movieName;
+document.getElementById('movie-rating').textContent = bookingData.rating;
+document.getElementById('show-date-time').textContent = bookingData.showDateTime;
+document.getElementById('theater-name').textContent = bookingData.theater;
+document.getElementById('booking-id').textContent = 'Booking ID: ' + bookingData.bookingId;
+document.getElementById('seats').textContent = bookingData.seats;
+document.getElementById('ticket-count').textContent = bookingData.tickets;
+document.getElementById('ticket-amount').textContent = `₹${bookingData.ticketAmount}`;
+document.getElementById('fees').textContent = `₹${bookingData.fees}`;
+document.getElementById('other-items').textContent = `₹${bookingData.otherItems}`;
+document.getElementById('amount-paid').textContent = `₹${bookingData.amountPaid}`;
+
+
+
+        // Booking data from localStorage or default
+        // const bookingData = JSON.parse(localStorage.getItem('bookingData')) || {
+        //     bookingId: 'MCTC0000102930',
+        //     movieName: 'Nerkonda Paarvai (U/A)',
+        //     rating: 'U/A',
+        //     showDateTime: '01:15pm | Thu, 8 Aug, 2019',
+        //     theater: 'Murugan Cinemas A/C 4K Atmos: Thudiyalur(Sri Murugan), Coimbatore',
+        //     seats: 'W11, W12',
+        //     tickets: 2,
+        //     ticketAmount: 250,
+        //     fees: 59,
+        //     otherItems: 2,
+        //     amountPaid: 311
+        // };
+
+        // ✅ Use full Base64 logo or local relative path
+        document.getElementById('logo').src = "data:image/png;base64,<FULL_BASE64_OF_YOUR_LOGO>";
+
+        // Populate ticket
+        document.getElementById('movie-name').textContent = bookingData.movieName;
+        document.getElementById('movie-rating').textContent = bookingData.rating;
+        document.getElementById('show-date-time').textContent = bookingData.showDateTime;
+        document.getElementById('theater-name').textContent = bookingData.theater;
+        document.getElementById('booking-id').textContent = 'Booking ID: ' + bookingData.bookingId;
+        document.getElementById('seats').textContent = bookingData.seats;
+        document.getElementById('ticket-count').textContent = bookingData.tickets;
+        
+
+
+        const formatCurrency = (amount) => `₹${amount.toLocaleString('en-IN')}`;
+        document.getElementById('ticket-amount').textContent = formatCurrency(bookingData.ticketAmount);
+        document.getElementById('fees').textContent = formatCurrency(bookingData.fees);
+        document.getElementById('other-items').textContent = formatCurrency(bookingData.otherItems);
+        document.getElementById('amount-paid').textContent = formatCurrency(bookingData.amountPaid);
+
+        // Generate QR code and convert canvas to image for html2canvas
+        const qr = new QRious({
+            element: document.getElementById('qr-code'),
+            value: bookingData.bookingId,
+            size: 180
+        });
+        const qrCanvas = document.getElementById('qr-code');
+        const qrImg = new Image();
+        qrImg.src = qrCanvas.toDataURL("image/png");
+        qrImg.id = 'qr-image';
+        qrCanvas.parentNode.replaceChild(qrImg, qrCanvas);
+
+        // Download PDF
+        function downloadPDF() {
+    const element = document.getElementById('ticket-section');
+    const clone = element.cloneNode(true);
+    clone.style.position = 'absolute';
+    clone.style.left = '-9999px';
+    clone.style.top = '0';
+    clone.style.width = 'auto';
+    clone.style.maxWidth = 'none';
+    clone.style.overflow = 'visible';
+    document.body.appendChild(clone);
+
+    const qrCanvas = clone.querySelector('#qr-code');
+    if (qrCanvas) {
+        qrCanvas.style.display = 'block';
+        qrCanvas.width = qrCanvas.parentElement.offsetWidth;
+        const qr = new QRious({
+            element: qrCanvas,
+            value: bookingData.bookingId,
+            size: 180
+        });
+    }
+
+    const logoImg = clone.querySelector('#logo');
+    if (logoImg) {
+        logoImg.style.maxWidth = '150px'; // Ensure proper size
+        logoImg.style.height = 'auto';
+    }
+
+    html2canvas(clone, { scale: 3, useCORS: true, width: clone.scrollWidth }).then((canvas) => {
+        document.body.removeChild(clone);
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        const imgProps = pdf.getImageProperties(imgData);
+        const imgWidth = imgProps.width;
+        const imgHeight = imgProps.height;
+
+        let scale = Math.min(pageWidth / imgWidth, pageHeight / imgHeight);
+
+        const pdfWidth = imgWidth * scale;
+        const pdfHeight = imgHeight * scale;
+
+        const x = (pageWidth - pdfWidth) / 2;
+        const y = (pageHeight - pdfHeight) / 2;
+
+        pdf.addImage(imgData, 'PNG', x, y, pdfWidth, pdfHeight);
+        pdf.save(`${bookingData.movieName}_Ticket.pdf`);
+    }).catch(() => {
+        alert("Failed to generate PDF. Try again.");
+    });
+}
+    </script>
+
+</body>
+</html>

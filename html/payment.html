@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>MoviMate — Payment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(to bottom right, #f0f4f8, #d9e2ec);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.12);
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #28a745;
+      outline: none;
+      box-shadow: 0 0 8px rgba(40, 167, 69, 0.3);
+    }
+
+    .link-btn {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      color: gray;
+      cursor: pointer;
+      text-decoration: underline;
+      text-align: left;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #1f7a34;
+      transform: scale(1.02);
+    }
+
+    .summary {
+      background: #f4f6f8;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    .summary div {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .summary div span {
+      color: #28a745;
+    }
+
+    .card-section,
+    .upi-section {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      margin-top: 0;
+      opacity: 0;
+    }
+
+    .card-section.active,
+    .upi-section.active {
+      max-height: 200px;
+      margin-top: 15px;
+      opacity: 1;
+    }
+
+    .otp-section {
+      margin-top: 20px;
+    }
+
+    .otp-boxes {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .otp-boxes input {
+      width: 40px;
+      height: 50px;
+      font-size: 24px;
+      text-align: center;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .hidden-btns {
+      display: none;
+      margin-top: 15px;
+      justify-content: space-between;
+    }
+
+    .hidden-btns button {
+      width: 48%;
+    }
+
+    @media(max-width:600px) {
+      .container {
+        margin: 20px;
+      }
+
+      .otp-boxes input {
+        width: 30px;
+        height: 40px;
+        font-size: 20px;
+      }
+
+      .hidden-btns button {
+        width: 48%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Complete Your Payment</h2>
+
+    <div class="summary">
+      <div>
+        <div>Movie:</div> <span id="movie">Loading...</span>
+      </div>
+      <div>
+        <div>Theater:</div> <span id="theater">Loading...</span>
+      </div>
+      <div>
+        <div>Show:</div> <span id="show">Loading...</span>
+      </div>
+      <div>
+        <div>Seats:</div> <span id="seats">--</span>
+      </div>
+      <div>
+        <div>Total:</div> <span id="total">--</span>
+      </div>
+    </div>
+
+    <label>Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter your email">
+
+<span class="link-btn" id="generateOtpLink">Generate OTP</span>
+
+
+    <label>Payment Method</label>
+    <select id="paymentMethod">
+      <option value="card">Credit / Debit Card</option>
+      <option value="upi">PhonePe / Google Pay / UPI</option>
+    </select>
+
+    <div class="card-section" id="cardDetails">
+      <label>Card Number</label>
+      <input type="text" id="cardNumber" placeholder="xxxx xxxx xxxx xxxx" maxlength="19">
+      <label>Expiry (MM/YY)</label>
+      <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+      <label>CVV</label>
+      <input type="password" id="cardCVV" placeholder="123" maxlength="3">
+    </div>
+
+    <div class="upi-section" id="upiDetails">
+      <label>UPI ID / PhonePe / GooglePay</label>
+      <input type="text" id="upiId" placeholder="example@upi or +919876543210">
+    </div>
+
+    <div class="otp-section">
+      <label>Enter OTP</label>
+      <div class="otp-boxes">
+        <input type="text" maxlength="1" id="otp1">
+        <input type="text" maxlength="1" id="otp2">
+        <input type="text" maxlength="1" id="otp3">
+        <input type="text" maxlength="1" id="otp4">
+        <input type="text" maxlength="1" id="otp5">
+        <input type="text" maxlength="1" id="otp6">
+      </div>
+      <button id="verifyOtpBtn">Verify OTP</button>
+    </div>
+
+    <button id="payBtn">Pay Now</button>
+
+    <div class="hidden-btns" id="postPaymentBtns">
+      <button id="downloadTicketBtn">Download Ticket</button>
+      <button id="goHomeBtn">Go to Homepage</button>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cardSection = document.getElementById('cardDetails');
+      const upiSection = document.getElementById('upiDetails');
+      const toggleSections = () => { if (document.getElementById('paymentMethod').value === 'card') { cardSection.classList.add('active'); upiSection.classList.remove('active'); } else { cardSection.classList.remove('active'); upiSection.classList.add('active'); } };
+      document.getElementById('paymentMethod').addEventListener('change', toggleSections);
+      toggleSections();
+
+      const bookingData = JSON.parse(localStorage.getItem('bookingData')) || { movie: 'Unknown Movie', theater: 'Unknown Theater', show: '00:00', seats: [], total: 0 };
+      document.getElementById('movie').textContent = bookingData.movie;
+      document.getElementById('theater').textContent = bookingData.theater;
+      document.getElementById('show').textContent = bookingData.show;
+      document.getElementById('seats').textContent = bookingData.seats.join(',');
+      document.getElementById('total').textContent = bookingData.total;
+
+      let otpSessionId = null;
+      let otpValue = null;
+      let otpVerified = false;
+      const otpInputs = [...document.querySelectorAll('.otp-boxes input')];
+
+      // OTP auto-focus
+      otpInputs.forEach((input, i) => {
+        input.addEventListener('input', () => { if (input.value.length === 1 && i < 5) otpInputs[i + 1].focus(); });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Backspace' && !input.value && i > 0) otpInputs[i - 1].focus(); });
+      });
+
+      // Generate OTP link
+      // document.getElementById('generateOtpLink').addEventListener('click', async () => {
+      //   const phone = document.getElementById('phone').value.trim();
+      //   if (!phone) return Swal.fire('Oops!', 'Please enter phone number', 'warning');
+      //   const res = await fetch('http://127.0.0.1:5002/request_otp', {
+      //     method: 'POST',
+      //     headers: { 'Content-Type': 'application/json' },
+      //     body: JSON.stringify({ phone })
+      //   });
+      //   const data = await res.json();
+      //   if (!data.ok) return Swal.fire('Error', data.error, 'error');
+      //   otpSessionId = data.session_id;
+      //   otpValue = data.otp;
+
+      //   Swal.fire({
+      //     title: 'Check the OTP',
+      //     text: 'Click "Autofill OTP" to fill automatically.',
+      //     icon: 'info',
+      //     showCancelButton: true,
+      //     confirmButtonText: 'Autofill OTP',
+      //     cancelButtonText: 'Close'
+      //   }).then((result) => {
+      //     if (result.isConfirmed) {
+      //       otpValue.split('').forEach((v, i) => { if (otpInputs[i]) otpInputs[i].value = v; });
+      //     }
+      //   });
+      // });
+
+      document.getElementById('generateOtpLink').addEventListener('click', async () => {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+
+  if (!name || !email) return Swal.fire('Oops!', 'Please enter your name and email', 'warning');
+
+  const res = await fetch('http://127.0.0.1:5002/request_otp', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email })
+  });
+
+  const data = await res.json();
+  if (!data.ok) return Swal.fire('Error', data.error, 'error');
+
+  otpSessionId = data.session_id;
+
+  Swal.fire('📩 Please check your mails!', 'An OTP has been sent to your email.', 'info');
+});
+
+
+      // Verify OTP
+      // document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
+      //   const otpEntered = otpInputs.map(i => i.value).join('');
+      //   if (otpEntered.length !== 6) return Swal.fire('Oops!', 'Please enter 6-digit OTP', 'warning');
+
+      //   Swal.fire({ title: 'Verifying...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
+      //   setTimeout(async () => {
+      //     const res = await fetch('http://127.0.0.1:5002/verify_otp_and_book', {
+      //       method: 'POST',
+      //       headers: { 'Content-Type': 'application/json' },
+      //       body: JSON.stringify({ ...bookingData, phone: document.getElementById('phone').value, otp: otpEntered, session_id: otpSessionId })
+      //     });
+      //     const data = await res.json();
+      //     if (data.ok) {
+      //       otpVerified = true;
+      //       // Fill full bookingData
+      //       bookingData.bookingId = data.ticket_link.split('/').pop().replace('.pdf', '');
+      //       bookingData.movieName = bookingData.movie;
+      //       bookingData.rating = 'U/A';
+      //       bookingData.showDateTime = bookingData.show;
+      //       bookingData.ticketAmount = bookingData.total;
+      //       bookingData.fees = 50;
+      //       bookingData.otherItems = 0;
+      //       bookingData.amountPaid = bookingData.total + bookingData.fees + bookingData.otherItems;
+
+      //       localStorage.setItem('bookingData', JSON.stringify(bookingData));
+
+      //       Swal.fire('✅ OTP Verified!', 'You can now complete your payment.', 'success');
+      //     } else Swal.fire('Error', data.error, 'error');
+      //   }, 1500);
+      // });
+
+      document.getElementById('verifyOtpBtn').addEventListener('click', async () => {
+    const otpEntered = otpInputs.map(i => i.value).join('');
+    if (otpEntered.length !== 6) return Swal.fire('Oops!', 'Please enter 6-digit OTP', 'warning');
+
+    Swal.fire({ title: 'Verifying...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
+
+    const res = await fetch('http://127.0.0.1:5002/verify_otp_and_book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            ...bookingData,
+            email: document.getElementById('email').value,
+            otp: otpEntered,
+            session_id: otpSessionId
+        })
+    });
+
+    const data = await res.json();
+    Swal.close();
+    if (data.ok) {
+        otpVerified = true;
+        Swal.fire('✅ OTP Verified!', 'You can now complete your payment.', 'success');
+        document.getElementById('postPaymentBtns').style.display = 'flex';
+    } else {
+        Swal.fire('Error', data.error, 'error');
+    }
+});
+
+      // Pay Now
+      document.getElementById('payBtn').addEventListener('click', () => {
+        if (!otpVerified) return Swal.fire('Oops!', 'Please verify OTP first', 'warning');
+        Swal.fire({ title: 'Processing Payment...', didOpen: () => Swal.showLoading(), allowOutsideClick: false });
+        setTimeout(() => {
+          Swal.close();
+          Swal.fire({
+            title: '🎉 Payment Successful!',
+            text: 'Your ticket is confirmed.',
+            icon: 'success',
+            allowOutsideClick: false
+          }).then(() => {
+            document.getElementById('postPaymentBtns').style.display = 'flex';
+          });
+        }, 1500);
+      });
+
+      // Post-payment buttons
+      document.getElementById('downloadTicketBtn').addEventListener('click', () => { window.location.href = 'ticket.html'; });
+      document.getElementById('goHomeBtn').addEventListener('click', () => { window.location.href = 'homepage.html'; });
+
+    });
+  </script>
+</body>
+
+</html>

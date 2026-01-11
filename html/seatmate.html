@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MoviMate — Find a Seat Mate</title>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Link your CSS -->
+    <link rel="stylesheet" href="../css/seatmate.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">MOVIEMATE</div>
+        <nav class="nav"> <a data-step="1" class="active">Preferences</a> <a data-step="2">Details</a> <a
+                data-step="3">Matches</a> </nav>
+    </header>
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Find Your Perfect Seat Mate</h1>
+            <p>AI-powered matching to find compatible movie companions</p>
+            <div class="hero-keys"> <span><i class="fa-solid fa-brain"></i>&nbsp;AI Matching</span> <span><i
+                        class="fa-solid fa-shield-halved"></i>&nbsp;Safe & Secure</span> <span><i
+                        class="fa-solid fa-handshake-angle"></i>&nbsp;Friendly Companions</span> </div>
+        </div>
+    </section>
+    <div class="progress-strip">
+        <div class="progress">
+            <div class="step active" data-step="1">
+                <div class="dot num">1</div>
+                <div class="label">Preferences</div>
+            </div>
+            <div
+                style="width:58px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:2px;margin-top:8px">
+            </div>
+            <div class="step" data-step="2">
+                <div class="dot num">2</div>
+                <div class="label">Details</div>
+            </div>
+            <div style="width:58px;height:2px;background:rgba(255,255,255,0.03);border-radius:2px;margin-top:8px"></div>
+            <div class="step" data-step="3">
+                <div class="dot num">3</div>
+                <div class="label">Matches</div>
+            </div>
+        </div>
+    </div>
+    <div class="page-wrap">
+        <main class="main-col"> <!-- STEP 1 -->
+            <section class="card" id="step-1">
+                <div class="section-title">Tell Us About Yourself</div>
+                <div class="grid-2">
+                    <div> <label class="small">Age Range</label> 
+                        <select id="ageRange">
+                            <option value="">Select age range</option>
+                            <option>18-24</option>
+                            <option>25-34</option>
+                            <option>35-44</option>
+                            <option>45+</option>
+                        </select> </div>
+                    <div> <label class="small">Gender</label> <select id="gender">
+                            <option value="">Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select> </div>
+                </div>
+                <div style="margin-top:18px">
+                    <label class="small">Personality Type (choose one)</label>
+                    <div class="multi-grid" id="personalityGrid">
+                        <div class="chip small" data-value="Outgoing">Outgoing</div>
+                        <div class="chip small" data-value="Quiet">Quiet</div>
+                        <div class="chip small" data-value="Funny">Funny</div>
+                        <div class="chip small" data-value="Serious">Serious</div>
+                        <div class="chip small" data-value="Adventurous">Adventurous</div>
+                        <div class="chip small" data-value="Chill">Chill</div>
+                    </div>
+                </div>
+                <div style="margin-top:18px">
+                    <label class="small">Interests (select multiple)</label>
+                    <div class="chips" id="interestGrid">
+                        <div class="chip" data-value="Music">Music</div>
+                        <div class="chip" data-value="Sports">Sports</div>
+                        <div class="chip" data-value="Books">Books</div>
+                        <div class="chip" data-value="Gaming">Gaming</div>
+                        <div class="chip" data-value="Travel">Travel</div>
+                        <div class="chip" data-value="Food">Food</div>
+                        <div class="chip" data-value="Art">Art</div>
+                        <div class="chip" data-value="Technology">Technology</div>
+                    </div>
+                </div>
+
+                <div class="checkbox-row">
+                    <input type="checkbox" id="shareSnacks"><label for="shareSnacks" class="muted">I'm happy to share
+                        snacks and drinks</label>
+                </div>
+
+                <div style="margin-top:18px">
+                    <label class="small">Preferred Theater Location</label>
+                    <input type="text" id="locationInput" placeholder="Enter city or zip code">
+                </div>
+
+                <div class="step-footer">
+                    <button class="btn secondary btn-lg" id="s1_prev" disabled>Previous</button>
+                    <button class="btn btn-lg" id="s1_next">Next</button>
+                </div>
+
+                <div class="why">
+                    <h3>Why Choose MovieMate?</h3>
+                    <p>Enhance your movie experience with compatible companions — AI powered matching, safe profiles,
+                        and easy invites.</p>
+                    <div class="features">
+                        <div class="feature"><i class="fa-solid fa-magic"></i>
+                            <h4>AI-Powered Matching</h4>
+                            <p class="muted">Smart matching based on interests and personality.</p>
+                        </div>
+                        <div class="feature"><i class="fa-solid fa-shield-halved"></i>
+                            <h4>Safe & Secure</h4>
+                            <p class="muted">Verified profiles and optional messaging.</p>
+                        </div>
+                        <div class="feature"><i class="fa-solid fa-heart"></i>
+                            <h4>Perfect Chemistry</h4>
+                            <p class="muted">Find someone who shares your movie taste.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="card" id="step-2" style="display:none;margin-top:18px">
+                <div class="section-title">Movie & Social Preferences</div>
+                <div style="margin-top:8px">
+                    <label class="small">Favorite Movie Types</label>
+                    <div class="chips" id="movieTypes">
+                        <div class="chip" data-value="Action">Action</div>
+                        <div class="chip" data-value="Comedy">Comedy</div>
+                        <div class="chip" data-value="Horror">Horror</div>
+                        <div class="chip" data-value="Romance">Romance</div>
+                        <div class="chip" data-value="Sci-Fi">Sci-Fi</div>
+                        <div class="chip" data-value="Drama">Drama</div>
+                        <div class="chip" data-value="Thriller">Thriller</div>
+                        <div class="chip" data-value="Documentary">Documentary</div>
+                    </div>
+                </div>
+
+                <div class="step-footer">
+                    <button class="btn secondary btn-lg" id="s2_prev">Previous</button>
+                    <button class="btn btn-lg" id="s2_next">Find Matches</button>
+                </div>
+            </section>
+
+            <!-- STEP 3 -->
+            <!-- STEP 3 -->
+	<section class="card" id="step-3" style="display:none;margin-top:18px">
+    	<div class="section-title">Your Matches</div>
+    	<div class="matches-grid" id="matchesContainer"></div>
+    	<div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-lg" id="findAgainBtn">Find Match Again</button>
+        <div id="selectedTheater"></div>
+        <div id="selectedMovie"></div>
+        <div id="selectedTime"></div>
+
+        <button class="btn btn-lg" id="goToBookingBtn" onclick="location.href='seatbooking.html'">Go to Booking</button>
+
+    </div>
+</section>
+
+        </main>
+    </div> <!-- Chat Box -->
+    <div class="chat-box" id="chatBox" style="display:none">
+        <div class="chat-header"><span id="chatWith"></span><span class="chat-close" id="chatClose">✕</span></div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input"> <input type="text" id="chatInput" placeholder="Type a message"> <button
+                id="chatSend">Send</button> </div>
+    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col"> <strong>About MovieMate</strong>
+                <p>Connect with like-minded moviegoers and find your ideal seat mate.</p>
+            </div>
+            <div class="footer-col"> <strong>Quick Links</strong> <a href="#">Home</a> <a href="#">Features</a> <a
+                    href="#">Contact</a> <a href="#">Privacy</a> </div>
+            <div class="footer-col"> <strong>Follow Us</strong>
+                <div class="socials"> <a href="#"><i class="fa-brands fa-facebook"></i></a> <a href="#"><i
+                            class="fa-brands fa-instagram"></i></a> <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Link your JS -->
+    <script src="../js/seatmate.js"></script>
+    <script>
+
+        // When a theater is clicked
+const theaterLinks = document.querySelectorAll('.theater-link');
+theaterLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const theaterName = link.dataset.theater;
+        const movieName = link.dataset.movie;
+        const showtime = link.dataset.time;
+        const date = link.dataset.date;
+        const price = link.dataset.price;
+
+        const state = {
+            theater: theaterName,
+            movie: movieName,
+            showtime: showtime,
+            date: date,
+            price: price,
+            selectedSeats: [] // for later
+        };
+        localStorage.setItem('movieBookingState', JSON.stringify(state));
+
+        alert(`${theaterName} selected! Now click "Go to Booking"`);
+    });
+});
+
+    </script>
+    
+</body>
+
+</html>

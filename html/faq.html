@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Movie FAQs</title>
+  <link rel="stylesheet" href="../css/faq.css">
+</head>
+<body>
+
+  <div class="search-container">
+    <input type="text" id="search-bar" placeholder="Search FAQs...">
+    <div id="suggestions"></div>
+  </div>
+
+  <div class="faq-container">
+    <h2>FAQ's</h2>
+
+    <div class="faq">
+      <h3>1. How to Know if a Movie is Suitable for Children?</h3>
+      <p>All movies are rated according to <strong>CBFC guidelines</strong> (U, U/A, A). You can find age-appropriate recommendations on the <strong>movie page</strong> while booking tickets.</p>
+    </div>
+
+    <div class="faq">
+      <h3>2. What Formats are Available for Movies?</h3>
+      <p>You can enjoy movies in various formats including <strong>2D, 3D, IMAX, 4DX, and ScreenX</strong>, depending on the cinema’s availability.</p>
+    </div>
+
+    <div class="faq">
+      <h3>3. What Languages are Available for Movies?</h3>
+      <p>Catch movies in your <strong>preferred language</strong> such as Hindi, English, Tamil, Telugu, Kannada, and more.</p>
+    </div>
+
+    <!-- Add more FAQ items same as shown in your image -->
+  </div>
+
+  <script>
+    // JavaScript for Autocomplete Suggestions
+    const searchBar = document.getElementById("search-bar");
+    const suggestions = document.getElementById("suggestions");
+
+    searchBar.addEventListener("input", async () => {
+      let query = searchBar.value;
+      if (query.length > 0) {
+        let response = await fetch(`/search?q=${query}`);
+        let data = await response.json();
+        
+        suggestions.innerHTML = "";
+        data.forEach(item => {
+          let div = document.createElement("div");
+          div.classList.add("suggestion-item");
+          div.textContent = item;
+          div.onclick = () => {
+            searchBar.value = item;
+            suggestions.innerHTML = "";
+          };
+          suggestions.appendChild(div);
+        });
+      } else {
+        suggestions.innerHTML = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
